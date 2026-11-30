@@ -1,0 +1,264 @@
+{
+ "members": [
+  {
+   "id": 1,
+   "name": "Ahmed El-Sabahy",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 2,
+   "name": "Ahmed M. Hassan",
+   "registered": true,
+   "photo": "https://g18-team.medonex.me/api/photo/2?v=1795789711124"
+  },
+  {
+   "id": 3,
+   "name": "Ahmed El-Ashry",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 4,
+   "name": "Esraa Youssef",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 5,
+   "name": "Esraa Gomaa",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 6,
+   "name": "Alaa Muntaser",
+   "registered": false,
+   "photo": "https://g18-team.medonex.me/api/photo/6?v=1796061460100"
+  },
+  {
+   "id": 7,
+   "name": "Eithar Mohammed",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 8,
+   "name": "Eman Kamel",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 9,
+   "name": "Judy Magdy",
+   "registered": false,
+   "photo": "https://g18-team.medonex.me/api/photo/9?v=1795789832475"
+  },
+  {
+   "id": 10,
+   "name": "Diana Ahmed",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 11,
+   "name": "Raneem El-Kammash",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 12,
+   "name": "Sandy Ibrahim",
+   "registered": true,
+   "photo": "https://g18-team.medonex.me/api/photo/12?v=1795812503931"
+  },
+  {
+   "id": 13,
+   "name": "Salma Saleem",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 14,
+   "name": "Salma Atef",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 15,
+   "name": "Samira Aldiasty Tawkol",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 16,
+   "name": "Shahd El-Sorougy",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 17,
+   "name": "Abdelrahman Hassan",
+   "registered": true,
+   "photo": "https://g18-team.medonex.me/api/photo/17?v=1795812431644"
+  },
+  {
+   "id": 18,
+   "name": "Abdelrahman Nasr",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 19,
+   "name": "Fares Shalaby",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 20,
+   "name": "Fedaa Gamal El-Dahrawy",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 21,
+   "name": "Mazen Mohamed Khalifa",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 22,
+   "name": "Mohamed Younis",
+   "registered": false,
+   "photo": "https://g18-team.medonex.me/api/photo/22?v=1795795105798"
+  },
+  {
+   "id": 23,
+   "name": "Mohamed Nassar",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 24,
+   "name": "Mariam Al-Ahsaei",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 25,
+   "name": "Nour Elbaz",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 26,
+   "name": "Nourhan Abdeljalil",
+   "registered": false,
+   "photo": null
+  },
+  {
+   "id": 27,
+   "name": "Noreen El-Refaei",
+   "registered": false,
+   "photo": null
+  }
+ ],
+ "refs": [
+  {
+   "id": 1,
+   "title": "Reference title goes here",
+   "authors": "Author names",
+   "source": "Journal or source",
+   "year": "2026",
+   "url": ""
+  },
+  {
+   "id": 2,
+   "title": "Reference title goes here",
+   "authors": "Author names",
+   "source": "Journal or source",
+   "year": "2026",
+   "url": ""
+  },
+  {
+   "id": 3,
+   "title": "Reference title goes here",
+   "authors": "Author names",
+   "source": "Journal or source",
+   "year": "2026",
+   "url": ""
+  },
+  {
+   "id": 4,
+   "title": "Reference title goes here",
+   "authors": "Author names",
+   "source": "Journal or source",
+   "year": "2026",
+   "url": ""
+  },
+  {
+   "id": 5,
+   "title": "Reference title goes here",
+   "authors": "Author names",
+   "source": "Journal or source",
+   "year": "2026",
+   "url": ""
+  },
+  {
+   "id": 6,
+   "title": "Reference title goes here",
+   "authors": "Author names",
+   "source": "Journal or source",
+   "year": "2026",
+   "url": ""
+  },
+  {
+   "id": 7,
+   "title": "Reference title goes here",
+   "authors": "Author names",
+   "source": "Journal or source",
+   "year": "2026",
+   "url": ""
+  },
+  {
+   "id": 8,
+   "title": "Reference title goes here",
+   "authors": "Author names",
+   "source": "Journal or source",
+   "year": "2026",
+   "url": ""
+  },
+  {
+   "id": 9,
+   "title": "Reference title goes here",
+   "authors": "Author names",
+   "source": "Journal or source",
+   "year": "2026",
+   "url": ""
+  },
+  {
+   "id": 10,
+   "title": "Reference title goes here",
+   "authors": "Author names",
+   "source": "Journal or source",
+   "year": "2026",
+   "url": ""
+  },
+  {
+   "id": 11,
+   "title": "Reference title goes here",
+   "authors": "Author names",
+   "source": "Journal or source",
+   "year": "2026",
+   "url": ""
+  },
+  {
+   "id": 12,
+   "title": "Reference title goes here",
+   "authors": "Author names",
+   "source": "Journal or source",
+   "year": "2026",
+   "url": ""
+  }
+ ]
+}
