@@ -1,0 +1,13 @@
+# Same backend as the live site https://g18-team.medonex.me (Cloudflare Pages project "g18-team").
+# IDs only. No secrets in this file.
+name = "g18-team"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "g18-team"
+database_id = "0a407abf-d2aa-44a5-b1f8-a5bb40157ec3"
+
+# Secret (set in the Cloudflare dashboard, NOT here): SB_SERVICE  (read-only Supabase key for the site's User table)
+# Plain variable used only for local dev: DEV_MODE

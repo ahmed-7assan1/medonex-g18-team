@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>G18 Team · Medonex</title>
+<meta name="description" content="The team behind the G18 scientific poster: the 25 students who made it and every reference they used." />
+<meta name="theme-color" content="#0A0A0A" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Nunito:wght@400;500;600;700&family=Cairo:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --fg: #0A0A0A;
+    --muted: rgba(10,10,10,.56);
+    --faint: rgba(10,10,10,.38);
+    --line: rgba(10,10,10,.09);
+    --chip: rgba(10,10,10,.04);
+    --chip-strong: rgba(10,10,10,.07);
+    --btn-bg: #0A0A0A;
+    --btn-fg: #FFFFFF;
+    --accent: #1E3A8A;
+    --shadow: 0 24px 60px -32px rgba(0,0,0,.45);
+    --ease: cubic-bezier(.22,1,.36,1);
+    --max: 1200px;
+  }
+  html[data-theme="dark"] {
+    --bg: #0A0A0A;
+    --fg: #F5F5F5;
+    --muted: rgba(245,245,245,.56);
+    --faint: rgba(245,245,245,.34);
+    --line: rgba(255,255,255,.10);
+    --chip: rgba(255,255,255,.05);
+    --chip-strong: rgba(255,255,255,.09);
+    --btn-bg: #FFFFFF;
+    --btn-fg: #0A0A0A;
+    --accent: #93B4FF;
+    --shadow: 0 30px 70px -34px rgba(0,0,0,.9);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Nunito", "Cairo", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color .35s var(--ease), color .35s var(--ease);
+  }
+  ::selection { background: var(--fg); color: var(--bg); }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif; margin: 0; }
+  p { margin: 0; }
+  ul, ol, dl, dd { margin: 0; padding: 0; }
+  li { list-style: none; }
+  img { max-width: 100%; display: block; }
+
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+
+  /* ---------- header ---------- */
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    transition: background-color .3s var(--ease), border-color .3s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.scrolled {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom-color: var(--line);
+  }
+  .header-inner {
+    height: 64px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .brand { display: flex; align-items: center; color: var(--fg); }
+  .brand svg { height: 22px; width: auto; display: block; }
+  .brand-sep { width: 1px; height: 18px; background: var(--line); }
+  .brand-sub {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+  .nav a {
+    font-size: 14.5px; font-weight: 500; color: var(--muted);
+    padding: 8px 14px; border-radius: 999px;
+    transition: color .2s var(--ease), background-color .2s var(--ease);
+  }
+  .nav a:hover { color: var(--fg); background: var(--chip); }
+  .theme-toggle {
+    margin-left: 6px;
+    width: 38px; height: 38px; flex: none;
+    display: grid; place-items: center;
+    border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--fg); cursor: pointer;
+    transition: background-color .2s var(--ease), transform .2s var(--ease), border-color .2s var(--ease);
+  }
+  .theme-toggle:hover { background: var(--chip); }
+  .theme-toggle:active { transform: scale(.94); }
+  .theme-toggle svg { width: 17px; height: 17px; }
+  html[data-theme="dark"] .icon-sun { display: none; }
+  html:not([data-theme="dark"]) .icon-moon { display: none; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 168px 0 72px; }
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 72px; align-items: center;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    height: 34px; padding: 0 15px 0 13px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--chip);
+    font-size: 13px; font-weight: 600; letter-spacing: .01em; color: var(--muted);
+  }
+  .badge i {
+    width: 7px; height: 7px; border-radius: 999px; background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  h1 {
+    margin-top: 26px;
+    font-size: clamp(2.7rem, 5.6vw, 4.5rem);
+    font-weight: 800; line-height: 1.02; letter-spacing: -.035em;
+  }
+  .lede {
+    margin-top: 22px; max-width: 33ch;
+    font-size: 17px; line-height: 1.62; color: var(--muted);
+  }
+  .actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 50px; padding: 0 24px; border-radius: 999px;
+    font-family: "Nunito", sans-serif; font-size: 15.5px; font-weight: 600;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .22s var(--ease), background-color .22s var(--ease), border-color .22s var(--ease), opacity .22s var(--ease);
+  }
+  .btn:active { transform: scale(.975); }
+  .btn-primary { background: var(--btn-bg); color: var(--btn-fg); }
+  .btn-primary:hover { opacity: .88; }
+  .btn-ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+  .btn-ghost:hover { background: var(--chip); }
+  .btn svg { width: 15px; height: 15px; opacity: .75; }
+
+  .stats { margin-top: 46px; display: flex; gap: 34px; }
+  .stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
+  .stats dt {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--faint);
+  }
+  .stats dd { font-family: "Plus Jakarta Sans", sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+
+  /* poster card */
+  .poster-shell { position: relative; }
+  .poster {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border-radius: 26px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(120% 80% at 15% 0%, rgba(147,180,255,.30) 0%, rgba(30,58,138,0) 55%),
+      linear-gradient(165deg, #1E3A8A 0%, #101B3B 48%, #0A0F22 100%);
+    box-shadow: var(--shadow);
+    display: grid; place-items: center;
+    color: #fff;
+  }
+  .poster::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(90% 70% at 50% 40%, #000 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(90% 70% at 50% 40%, #000 20%, transparent 78%);
+    pointer-events: none;
+  }
+  .poster-inner { position: relative; z-index: 1; text-align: center; }
+  .poster-mark {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: clamp(64px, 8vw, 104px); font-weight: 800; letter-spacing: -.06em;
+    line-height: 1;
+  }
+  .poster-cap {
+    margin-top: 10px;
+    font-family: "IBM Plex Mono", monospace; font-size: 10.5px;
+    letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.62);
+  }
+  .poster-tag {
+    position: absolute; left: 18px; bottom: 16px; z-index: 1;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(6px);
+    font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.85);
+  }
+
+  /* ---------- sections ---------- */
+  section[id] { scroll-margin-top: 90px; }
+  .section { padding: 76px 0; }
+  .section + .section { border-top: 1px solid var(--line); }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 52px; }
+  .eyebrow {
+    display: block; margin-bottom: 14px;
+    font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--faint);
+  }
+  h2 { font-size: clamp(1.85rem, 3.4vw, 2.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.06; }
+  .section-sub { max-width: 38ch; font-size: 15px; line-height: 1.6; color: var(--muted); text-align: right; }
+
+  /* team */
+  .team-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 34px 24px;
+  }
+  .member { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .avatar {
+    width: 54px; height: 54px; flex: none; border-radius: 999px;
+    display: grid; place-items: center;
+    background: var(--chip); border: 1px solid var(--line);
+    font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--faint);
+    transition: transform .3s var(--ease), background-color .3s var(--ease), border-color .3s var(--ease);
+  }
+  .member:hover .avatar { transform: translateY(-3px); background: var(--chip-strong); }
+  .member .name { font-size: 14px; font-weight: 600; letter-spacing: -.005em; line-height: 1.3; }
+
+  /* references */
+  .refs {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .refs li {
+    display: grid; grid-template-columns: 46px minmax(0, 1fr) 22px;
+    gap: 16px; align-items: baseline;
+    padding: 22px 12px 22px 8px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 14px;
+    transition: background-color .22s var(--ease);
+  }
+  .refs li:hover { background: var(--chip); }
+  .refs .num {
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--faint);
+    padding-top: 3px;
+  }
+  .refs h3 { font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; }
+  .refs .meta { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+  .refs .go {
+    align-self: center; justify-self: end; color: var(--faint);
+    transition: transform .22s var(--ease), color .22s var(--ease);
+  }
+  .refs li:hover .go { transform: translate(2px, -2px); color: var(--fg); }
+  .refs .go svg { width: 15px; height: 15px; }
+
+  /* footer */
+  footer { border-top: 1px solid var(--line); padding: 46px 0 56px; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .foot .brand svg { height: 18px; }
+  .foot p { font-size: 13px; color: var(--faint); }
+  .foot .links { display: flex; gap: 22px; font-size: 13.5px; color: var(--muted); }
+  .foot .links a { transition: color .2s var(--ease); }
+  .foot .links a:hover { color: var(--fg); }
+
+  /* motion */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .hero-copy > * { animation: rise .7s var(--ease) both; }
+  .hero-copy > *:nth-child(2) { animation-delay: .05s; }
+  .hero-copy > *:nth-child(3) { animation-delay: .1s; }
+  .hero-copy > *:nth-child(4) { animation-delay: .15s; }
+  .hero-copy > *:nth-child(5) { animation-delay: .2s; }
+  .poster-shell { animation: rise .8s var(--ease) both; animation-delay: .12s; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1080px) {
+    .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .refs { column-gap: 28px; }
+    .hero-grid { gap: 48px; }
+  }
+  @media (max-width: 860px) {
+    .refs { grid-template-columns: minmax(0, 1fr); }
+    .wrap { padding: 0 22px; }
+    .header-inner { height: 58px; }
+    .nav { display: none; }
+    .theme-toggle { margin-left: auto; }
+    .hero { padding: 116px 0 40px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .poster-shell { display: none; }
+    .lede { font-size: 16px; max-width: 100%; }
+    .stats { margin-top: 36px; gap: 26px; }
+    .section { padding: 52px 0; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 34px; }
+    .section-sub { text-align: left; }
+    .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 28px 18px; }
+    .member { flex-direction: column; align-items: flex-start; gap: 11px; }
+    .member .name { font-size: 14.5px; line-height: 1.35; }
+    .avatar { width: 52px; height: 52px; font-size: 12px; }
+    .refs li { grid-template-columns: 34px minmax(0, 1fr) 18px; gap: 10px; padding: 18px 8px 18px 4px; }
+    .refs h3 { font-size: 15.5px; }
+    .foot { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+
+  /* member photos */
+  .avatar { overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+  /* sheets (admin + member editing) */
+  .g-auth { margin-left: auto; margin-right: 10px; border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 999px; padding: 8px 15px; font: 600 13px/1 inherit; font-family: inherit; cursor: pointer; transition: background .2s; }
+  .g-auth { white-space: nowrap; flex: none; } .g-auth + .g-auth { margin-left: 0; }
+  .g-auth:hover { background: var(--chip); }
+  .theme-toggle { margin-left: 0 !important; }
+  .g-lock { overflow: hidden; }
+  .g-crop { position: relative; width: min(280px, 100%); aspect-ratio: 1; margin: 6px auto 14px; overflow: hidden; border-radius: 28px; background: #111; touch-action: none; cursor: grab; user-select: none; }
+  .g-crop img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; pointer-events: none; }
+  .g-cropmask { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 999px rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.9); pointer-events: none; }
+  .g-zoom { display: flex; align-items: center; gap: 12px; margin: 0 8px 10px; color: var(--muted, #888); } .g-zoom input { flex: 1; accent-color: var(--accent); }
+  html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+  input, select, textarea { font-size: 16px; }
+  .g-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 90; animation: gfade .2s ease; }
+  @keyframes gfade { from { opacity: 0 } to { opacity: 1 } }
+  .g-sheet { position: fixed; z-index: 100; top: 12px; right: 12px; bottom: 12px; width: 440px; max-width: calc(100vw - 24px); background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.45); display: flex; flex-direction: column; overflow: hidden; transform: translateX(calc(100% + 24px)); transition: transform .32s var(--ease), right .32s var(--ease); font-family: inherit; }
+  .g-sheet.in { transform: none; right: calc(12px + var(--shift, 0px)); }
+  .g-sheet.g-small { bottom: auto; top: 50%; right: 50%; width: 400px; transform: translate(50%, -46%); opacity: 0; transition: opacity .25s, transform .3s var(--ease); max-height: calc(100vh - 24px); }
+  .g-sheet.g-small.in { right: 50%; transform: translate(50%, -50%); opacity: 1; }
+  .g-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 8px; }
+  .g-head h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+  .g-x, .g-pen { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--fg); display: grid; place-items: center; cursor: pointer; flex: none; }
+  .g-x:hover, .g-pen:hover { background: var(--chip); }
+  .g-x svg, .g-pen svg { width: 15px; height: 15px; }
+  .g-tabs { display: flex; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin: 8px 20px 10px; background: var(--chip); }
+  .g-tabs button { flex: 1; border: 0; background: none; color: var(--muted); padding: 9px 8px; border-radius: 999px; font: 600 13.5px/1 inherit; font-family: inherit; cursor: pointer; }
+  .g-tabs button.on { background: var(--btn-bg); color: var(--btn-fg); }
+  .g-body { flex: 1; overflow: auto; padding: 0 20px 12px; }
+  .g-row { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; color: inherit; font: inherit; text-align: left; }
+  .g-row.g-nobd { border: 0; } .g-row.drag { opacity: .4; } .g-pick { cursor: pointer; } .g-pick:hover { background: var(--chip); }
+  .g-av { width: 40px; height: 40px; border-radius: 50%; background: var(--chip-strong); display: grid; place-items: center; font: 600 11px/1 ui-monospace, monospace; color: var(--muted); flex: none; object-fit: cover; }
+  .g-av.g-big { width: 96px; height: 96px; font-size: 22px; }
+  .g-grow { flex: 1; min-width: 0; } .g-nm { font-weight: 600; font-size: 14.5px; } .g-meta { font-size: 12.5px; color: var(--muted); }
+  .g-b { border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 999px; padding: 9px 16px; font: 600 13.5px/1 inherit; font-family: inherit; cursor: pointer; display: inline-block; }
+  .g-b:hover { background: var(--chip); } .g-b.g-p { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); } .g-b.g-p:hover { opacity: .88; } .g-b:disabled { opacity: .5; }
+  .g-danger { color: #E5484D; }
+  .g-foot { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .g-in { width: 100%; border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px; font: inherit; font-size: 16px; background: transparent; color: var(--fg); margin: 6px 0; outline: none; }
+  .g-in:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(30,58,138,.25); }
+  .g-lbl { display: block; font-size: 11.5px; color: var(--muted); margin: 14px 0 2px; text-transform: uppercase; letter-spacing: .07em; }
+  .g-center { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 0 4px; text-align: center; } .g-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .g-badge { font-size: 11px; border-radius: 999px; padding: 2px 9px; border: 1px solid var(--accent); color: #6F8FE8; flex: none; }
+  .g-dd { margin: 4px 0 10px; } .g-hide { display: none; } .g-err { color: #E5484D; font-size: 13px; min-height: 18px; margin: 8px 0 0; }
+  .g-toast { position: fixed; z-index: 200; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--btn-bg); color: var(--btn-fg); padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: opacity .3s; } .g-toast.out { opacity: 0; }
+  @media (max-width: 640px) {
+    .g-sheet { top: auto; left: 0; right: 0 !important; bottom: 0; width: 100%; max-width: 100%; height: 88vh; border-radius: 28px 28px 0 0; transform: translateY(100%); }
+    .g-sheet.in { transform: none; } .g-sheet.under { transform: translateY(100%) !important; opacity: 0; pointer-events: none; }
+    .g-sheet.g-small { top: auto; bottom: 0; right: 0 !important; width: 100%; height: auto; max-height: 88vh; transform: translateY(100%); opacity: 1; }
+    .g-sheet.g-small.in { transform: none; }
+    .g-auth { padding: 7px 11px; margin-right: 6px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="topbar">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://www.medonex.me" aria-label="Medonex">
+      <svg viewBox="307 29 670 176" role="img" aria-hidden="true"><path fill="currentColor" d="M 871 188 L 872 190 L 972 190 L 973 189 L 973 187 L 872 187 Z M 311 187 L 311 190 L 407 190 L 407 187 Z M 666 184 L 664 184 L 664 200 L 665 201 L 667 199 L 667 186 Z M 598 184 L 598 197 L 599 199 L 600 199 L 602 201 L 606 201 L 609 199 L 611 201 L 613 199 L 613 185 L 612 184 L 610 184 L 610 194 L 609 196 L 607 198 L 603 198 L 601 196 L 601 184 Z M 501 184 L 501 200 L 503 201 L 504 200 L 504 184 Z M 817 184 L 817 200 L 818 201 L 820 200 L 820 189 L 823 186 L 826 186 L 828 188 L 828 200 L 829 201 L 831 200 L 831 188 L 833 186 L 836 186 L 838 188 L 838 199 L 840 201 L 841 200 L 841 186 L 839 184 L 837 183 L 834 183 L 831 185 L 829 185 L 826 183 L 824 183 L 821 185 L 820 184 Z M 813 183 L 811 184 L 805 184 L 805 200 L 807 201 L 808 200 L 808 190 L 811 186 L 814 186 L 815 185 L 815 184 Z M 792 183 L 791 184 L 789 184 L 786 187 L 785 189 L 785 195 L 786 196 L 786 198 L 787 198 L 789 200 L 791 201 L 795 201 L 800 198 L 801 196 L 801 194 L 802 193 L 802 190 L 801 189 L 801 187 L 798 184 L 796 184 L 795 183 Z M 791 186 L 795 186 L 798 189 L 799 191 L 798 196 L 795 198 L 791 198 L 788 195 L 788 190 Z M 747 184 L 746 185 L 746 188 L 748 188 L 750 186 L 754 186 L 756 189 L 755 190 L 750 190 L 749 191 L 747 191 L 745 193 L 745 198 L 746 200 L 748 201 L 752 201 L 754 199 L 756 200 L 758 200 L 759 199 L 759 188 L 758 186 L 756 184 L 754 184 L 753 183 L 751 183 L 750 184 Z M 754 192 L 756 194 L 755 196 L 752 199 L 749 198 L 748 197 L 748 194 L 751 192 Z M 690 184 L 690 200 L 691 201 L 693 200 L 693 190 L 696 186 L 699 186 L 702 189 L 702 200 L 703 201 L 705 200 L 705 188 L 704 186 L 700 183 L 697 183 L 696 184 L 693 184 L 692 183 Z M 677 183 L 676 184 L 674 184 L 671 187 L 670 189 L 670 195 L 671 197 L 674 200 L 676 201 L 681 201 L 683 200 L 686 197 L 686 195 L 687 194 L 687 190 L 686 189 L 686 187 L 683 184 L 681 183 Z M 677 186 L 681 186 L 684 190 L 684 194 L 681 198 L 676 198 L 673 194 L 673 191 L 674 190 L 674 188 Z M 636 184 L 635 185 L 635 188 L 639 186 L 643 186 L 645 189 L 643 191 L 640 191 L 639 190 L 638 191 L 636 191 L 633 195 L 634 197 L 634 199 L 637 201 L 641 201 L 644 199 L 646 201 L 648 199 L 648 197 L 647 196 L 647 194 L 648 193 L 647 192 L 647 186 L 643 183 L 639 183 L 638 184 Z M 642 192 L 644 194 L 644 196 L 640 199 L 636 196 L 638 193 L 640 192 L 641 193 Z M 622 183 L 620 184 L 617 187 L 616 189 L 616 195 L 617 197 L 620 200 L 622 201 L 626 201 L 630 199 L 631 197 L 630 196 L 628 196 L 626 198 L 622 198 L 619 195 L 619 190 L 622 186 L 626 186 L 628 188 L 630 188 L 631 187 L 629 184 L 627 184 L 626 183 Z M 528 184 L 526 186 L 527 188 L 528 188 L 530 186 L 534 186 L 536 188 L 536 189 L 535 190 L 530 190 L 526 192 L 525 194 L 525 198 L 529 201 L 533 201 L 535 199 L 538 201 L 539 200 L 539 188 L 538 186 L 534 183 L 530 183 Z M 534 192 L 536 194 L 536 195 L 534 198 L 531 199 L 528 196 L 528 195 L 531 192 Z M 514 183 L 509 186 L 508 188 L 508 190 L 507 191 L 507 194 L 508 195 L 508 197 L 510 199 L 514 201 L 518 201 L 522 198 L 522 196 L 520 196 L 518 198 L 513 198 L 511 196 L 511 194 L 510 193 L 510 190 L 514 186 L 518 186 L 520 188 L 522 188 L 522 186 L 520 184 L 518 184 L 517 183 Z M 469 183 L 468 184 L 466 184 L 463 187 L 463 189 L 462 190 L 462 195 L 463 197 L 466 200 L 468 201 L 473 201 L 477 198 L 476 196 L 475 196 L 473 198 L 468 198 L 465 194 L 466 193 L 477 193 L 478 192 L 478 189 L 476 185 L 474 184 L 472 184 L 471 183 Z M 466 188 L 468 186 L 472 186 L 474 188 L 474 190 L 473 191 L 467 191 L 466 190 Z M 765 179 L 764 180 L 764 182 L 761 185 L 761 186 L 763 186 L 764 187 L 764 198 L 767 201 L 770 201 L 771 200 L 771 198 L 768 198 L 767 197 L 767 187 L 768 186 L 771 186 L 771 184 L 769 184 L 767 182 L 767 180 Z M 654 179 L 653 180 L 653 182 L 651 184 L 650 184 L 650 186 L 652 186 L 653 187 L 653 198 L 656 201 L 659 201 L 661 199 L 660 198 L 657 198 L 656 197 L 656 187 L 657 186 L 660 186 L 660 184 L 657 184 L 656 183 L 656 180 Z M 732 178 L 730 177 L 718 177 L 718 200 L 719 201 L 721 200 L 721 193 L 722 192 L 727 192 L 728 191 L 731 191 L 734 188 L 734 181 Z M 724 179 L 729 180 L 731 182 L 731 186 L 728 189 L 722 189 L 721 188 L 721 181 Z M 664 177 L 663 179 L 664 180 L 666 180 L 667 178 L 666 177 Z M 560 177 L 560 200 L 561 201 L 562 200 L 569 200 L 570 201 L 571 200 L 572 201 L 575 200 L 575 198 L 564 198 L 563 197 L 563 193 L 562 192 L 564 190 L 573 190 L 573 187 L 564 187 L 563 186 L 563 181 L 564 180 L 572 180 L 574 179 L 574 177 Z M 435 177 L 435 200 L 436 201 L 438 200 L 438 186 L 439 185 L 441 186 L 446 196 L 447 196 L 449 194 L 452 187 L 454 185 L 455 186 L 455 200 L 457 201 L 458 200 L 458 177 L 454 177 L 449 188 L 447 190 L 445 189 L 439 177 Z M 783 176 L 778 177 L 776 180 L 776 182 L 774 184 L 773 184 L 773 185 L 776 187 L 776 200 L 777 201 L 779 200 L 779 187 L 780 186 L 783 186 L 783 184 L 781 184 L 779 182 L 779 181 L 781 179 L 783 179 L 784 178 Z M 739 176 L 738 177 L 738 200 L 740 201 L 741 200 L 741 177 Z M 593 176 L 591 177 L 591 184 L 590 185 L 586 183 L 583 183 L 581 184 L 578 187 L 578 189 L 577 190 L 577 194 L 578 195 L 578 197 L 582 201 L 587 201 L 590 199 L 592 201 L 594 199 L 594 190 L 593 189 L 594 187 L 593 186 Z M 584 186 L 588 186 L 591 190 L 591 194 L 588 198 L 584 198 L 581 195 L 580 193 L 580 191 L 581 189 Z M 544 176 L 543 177 L 543 200 L 545 201 L 546 200 L 546 177 Z M 502 176 L 501 177 L 501 180 L 504 180 L 504 177 Z M 495 176 L 494 176 L 493 178 L 494 180 L 492 184 L 490 183 L 486 183 L 484 184 L 481 187 L 481 189 L 480 190 L 480 195 L 481 197 L 484 200 L 486 201 L 489 201 L 492 199 L 494 200 L 496 200 L 496 183 L 497 182 L 496 181 L 496 177 Z M 487 186 L 490 186 L 493 189 L 494 191 L 493 196 L 490 198 L 486 198 L 483 194 L 483 190 L 484 188 Z M 892 63 L 898 70 L 899 73 L 902 76 L 902 77 L 906 81 L 906 82 L 909 85 L 909 86 L 918 97 L 918 98 L 920 100 L 920 102 L 919 104 L 912 112 L 912 113 L 909 116 L 909 117 L 906 120 L 906 121 L 903 124 L 903 125 L 900 128 L 898 132 L 891 140 L 891 141 L 913 141 L 916 138 L 916 137 L 919 134 L 921 130 L 925 126 L 925 125 L 928 122 L 928 121 L 932 116 L 933 116 L 935 118 L 935 119 L 938 122 L 940 126 L 946 133 L 946 134 L 948 136 L 948 137 L 951 141 L 973 141 L 973 139 L 971 137 L 971 136 L 969 135 L 968 132 L 961 124 L 959 120 L 956 117 L 956 116 L 953 113 L 953 112 L 950 109 L 950 108 L 945 102 L 945 100 L 947 98 L 947 97 L 951 93 L 951 92 L 954 89 L 954 88 L 957 85 L 957 84 L 960 81 L 960 80 L 963 77 L 963 76 L 972 65 L 973 63 L 972 62 L 971 63 L 966 63 L 965 62 L 951 62 L 949 64 L 947 68 L 944 71 L 944 72 L 941 75 L 939 79 L 933 86 L 932 86 L 930 84 L 929 81 L 923 74 L 923 73 L 918 67 L 916 63 L 914 62 L 903 62 L 902 63 L 895 63 L 894 62 Z M 838 61 L 835 63 L 833 63 L 832 64 L 830 64 L 826 66 L 823 69 L 822 69 L 814 78 L 811 84 L 811 86 L 809 90 L 809 93 L 808 94 L 808 108 L 809 109 L 809 114 L 812 120 L 812 122 L 815 126 L 815 127 L 824 136 L 834 141 L 836 141 L 837 142 L 841 142 L 842 143 L 857 143 L 858 142 L 861 142 L 862 141 L 867 140 L 871 138 L 876 134 L 877 134 L 881 130 L 881 129 L 884 126 L 884 125 L 880 122 L 875 120 L 873 118 L 869 116 L 868 116 L 867 118 L 863 122 L 862 122 L 860 124 L 858 124 L 854 126 L 845 126 L 844 125 L 841 125 L 837 123 L 832 119 L 832 118 L 829 114 L 828 109 L 829 108 L 887 108 L 887 93 L 886 92 L 886 88 L 884 85 L 884 83 L 881 77 L 878 74 L 878 73 L 873 68 L 872 68 L 867 64 L 865 64 L 859 61 L 853 61 L 852 60 L 844 60 L 843 61 Z M 828 91 L 831 85 L 838 79 L 840 78 L 842 78 L 843 77 L 853 77 L 854 78 L 856 78 L 860 80 L 866 86 L 866 88 L 867 89 L 867 91 L 868 93 L 867 94 L 829 94 L 828 93 Z M 785 66 L 784 66 L 780 63 L 778 63 L 774 61 L 770 61 L 769 60 L 762 60 L 761 61 L 757 61 L 756 62 L 754 62 L 750 64 L 748 66 L 747 66 L 742 71 L 741 70 L 741 63 L 739 62 L 738 63 L 722 63 L 721 64 L 721 140 L 722 141 L 741 141 L 741 93 L 742 92 L 742 90 L 744 86 L 749 81 L 755 78 L 764 78 L 765 79 L 767 79 L 769 80 L 773 84 L 776 90 L 776 97 L 777 98 L 776 100 L 776 114 L 777 115 L 777 127 L 776 128 L 776 137 L 777 138 L 776 140 L 777 141 L 795 141 L 796 140 L 796 90 L 795 89 L 795 83 L 794 82 L 794 79 L 793 78 L 793 76 L 792 74 L 790 72 L 790 71 Z M 663 60 L 662 61 L 658 61 L 657 62 L 654 62 L 653 63 L 651 63 L 650 64 L 648 64 L 646 65 L 644 67 L 643 67 L 638 72 L 637 72 L 632 78 L 631 81 L 628 85 L 628 87 L 627 88 L 627 91 L 626 92 L 626 113 L 627 114 L 627 116 L 628 117 L 628 119 L 630 123 L 635 129 L 635 130 L 639 134 L 640 134 L 645 138 L 651 141 L 654 141 L 655 142 L 659 142 L 660 143 L 675 143 L 676 142 L 679 142 L 680 141 L 682 141 L 683 140 L 685 140 L 689 138 L 691 136 L 692 136 L 702 126 L 707 116 L 707 113 L 708 112 L 708 107 L 709 106 L 709 99 L 708 98 L 708 93 L 707 92 L 707 89 L 706 88 L 705 83 L 703 81 L 700 75 L 695 70 L 694 70 L 691 67 L 683 63 L 681 63 L 680 62 L 677 62 L 676 61 L 672 61 L 671 60 Z M 662 78 L 671 78 L 672 79 L 675 79 L 677 80 L 684 86 L 689 96 L 689 106 L 688 107 L 688 111 L 686 115 L 679 122 L 673 125 L 668 125 L 666 126 L 665 125 L 661 125 L 660 124 L 658 124 L 656 123 L 653 120 L 652 120 L 651 118 L 649 117 L 646 111 L 646 107 L 645 106 L 645 97 L 646 96 L 646 93 L 648 89 L 650 87 L 650 86 L 654 82 Z M 478 60 L 477 61 L 473 61 L 469 63 L 466 63 L 462 65 L 456 70 L 455 70 L 449 77 L 445 85 L 445 87 L 443 91 L 443 95 L 442 96 L 442 108 L 443 109 L 443 113 L 444 114 L 444 116 L 446 119 L 446 121 L 448 125 L 457 135 L 458 135 L 463 139 L 465 139 L 471 142 L 475 142 L 476 143 L 492 143 L 493 142 L 496 142 L 497 141 L 499 141 L 509 136 L 516 129 L 516 128 L 518 126 L 518 124 L 515 123 L 513 121 L 510 120 L 508 118 L 503 116 L 502 118 L 495 124 L 493 124 L 489 126 L 479 126 L 478 125 L 473 124 L 471 122 L 470 122 L 465 117 L 463 113 L 463 111 L 462 109 L 463 108 L 521 108 L 522 107 L 522 97 L 521 96 L 521 90 L 520 89 L 520 86 L 516 78 L 514 76 L 514 75 L 506 67 L 496 62 L 493 62 L 492 61 L 487 61 L 486 60 Z M 462 93 L 463 92 L 463 90 L 465 86 L 472 79 L 474 78 L 477 78 L 478 77 L 487 77 L 488 78 L 491 78 L 495 81 L 496 81 L 499 84 L 499 85 L 502 89 L 502 93 L 501 94 L 463 94 Z M 313 37 L 313 141 L 332 141 L 333 140 L 333 70 L 334 69 L 338 74 L 343 84 L 349 92 L 350 95 L 354 100 L 355 103 L 361 111 L 362 114 L 364 116 L 366 120 L 376 120 L 379 117 L 380 114 L 384 109 L 385 106 L 389 101 L 390 98 L 398 87 L 399 84 L 401 82 L 405 74 L 409 70 L 410 71 L 410 141 L 429 141 L 430 140 L 430 37 L 429 36 L 408 36 L 403 42 L 402 45 L 394 56 L 393 59 L 389 64 L 388 67 L 384 72 L 383 75 L 381 77 L 381 78 L 379 80 L 379 81 L 377 83 L 377 84 L 375 86 L 375 87 L 372 91 L 371 91 L 369 89 L 368 86 L 366 84 L 363 78 L 355 67 L 351 59 L 349 57 L 349 56 L 341 45 L 340 42 L 338 40 L 336 36 L 314 36 Z M 612 33 L 594 33 L 593 34 L 593 70 L 592 71 L 586 65 L 580 62 L 578 62 L 577 61 L 573 61 L 572 60 L 564 60 L 563 61 L 559 61 L 558 62 L 556 62 L 553 64 L 551 64 L 549 65 L 547 67 L 546 67 L 539 74 L 539 75 L 536 78 L 535 80 L 535 82 L 533 85 L 532 90 L 531 91 L 531 95 L 530 96 L 530 108 L 531 109 L 531 113 L 532 114 L 533 119 L 535 122 L 535 124 L 537 126 L 539 130 L 548 138 L 554 141 L 556 141 L 557 142 L 561 142 L 562 143 L 575 143 L 576 142 L 579 142 L 585 139 L 587 137 L 588 137 L 593 132 L 594 133 L 594 141 L 612 141 L 613 140 L 613 34 Z M 567 78 L 576 78 L 577 79 L 579 79 L 583 81 L 590 88 L 592 92 L 592 94 L 593 95 L 593 108 L 592 109 L 592 111 L 589 117 L 585 121 L 577 125 L 566 125 L 565 124 L 563 124 L 561 123 L 559 121 L 558 121 L 553 115 L 551 111 L 551 109 L 550 108 L 550 97 L 551 96 L 551 94 L 552 93 L 552 91 L 553 89 L 555 87 L 555 86 L 560 81 L 564 79 L 566 79 Z"/></svg>
+    </a>
+    <span class="brand-sep" aria-hidden="true"></span>
+    <span class="brand-sub">G18 Team</span>
+    <nav class="nav" aria-label="Sections">
+      <a href="#team">Team</a>
+      <a href="#references">References</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><i aria-hidden="true"></i>Group 18 · Scientific poster</span>
+        <h1>The team behind the poster.</h1>
+        <p class="lede"><span id="ledeN">Twenty-seven</span> medical students, one poster, and every source we built it on. Here is who we are and what we read to get there.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#team">Meet the team
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#references">References</a>
+        </div>
+        <dl class="stats">
+          <div><dt>Members</dt><dd id="statMembers">27</dd></div>
+          <div><dt>References</dt><dd id="statRefs">12</dd></div>
+          <div><dt>Poster</dt><dd>2026</dd></div>
+        </dl>
+      </div>
+      <div class="poster-shell">
+        <div class="poster" role="img" aria-label="Poster preview placeholder">
+          <div class="poster-inner">
+            <div class="poster-mark">G18</div>
+            <div class="poster-cap">Poster preview</div>
+          </div>
+          <span class="poster-tag">Placeholder · final poster drops in here</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · Team</span>
+          <h2>Meet the team</h2>
+        </div>
+        <p class="section-sub">Every person who worked on the poster, from the first draft to the final print.</p>
+      </div>
+      <ul class="team-grid" id="teamGrid"></ul>
+    </div>
+  </section>
+
+  <section class="section" id="references">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · References</span>
+          <h2>What we read</h2>
+        </div>
+        <p class="section-sub">Sources cited in the poster, in the order they appear. Placeholder entries until you send the list.</p>
+      </div>
+      <ol class="refs" id="refList"></ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="https://www.medonex.me" aria-label="Medonex">
+      <svg viewBox="307 29 670 176" aria-hidden="true"><path fill="currentColor" d="M 871 188 L 872 190 L 972 190 L 973 189 L 973 187 L 872 187 Z M 311 187 L 311 190 L 407 190 L 407 187 Z M 666 184 L 664 184 L 664 200 L 665 201 L 667 199 L 667 186 Z M 598 184 L 598 197 L 599 199 L 600 199 L 602 201 L 606 201 L 609 199 L 611 201 L 613 199 L 613 185 L 612 184 L 610 184 L 610 194 L 609 196 L 607 198 L 603 198 L 601 196 L 601 184 Z M 501 184 L 501 200 L 503 201 L 504 200 L 504 184 Z M 817 184 L 817 200 L 818 201 L 820 200 L 820 189 L 823 186 L 826 186 L 828 188 L 828 200 L 829 201 L 831 200 L 831 188 L 833 186 L 836 186 L 838 188 L 838 199 L 840 201 L 841 200 L 841 186 L 839 184 L 837 183 L 834 183 L 831 185 L 829 185 L 826 183 L 824 183 L 821 185 L 820 184 Z M 813 183 L 811 184 L 805 184 L 805 200 L 807 201 L 808 200 L 808 190 L 811 186 L 814 186 L 815 185 L 815 184 Z M 792 183 L 791 184 L 789 184 L 786 187 L 785 189 L 785 195 L 786 196 L 786 198 L 787 198 L 789 200 L 791 201 L 795 201 L 800 198 L 801 196 L 801 194 L 802 193 L 802 190 L 801 189 L 801 187 L 798 184 L 796 184 L 795 183 Z M 791 186 L 795 186 L 798 189 L 799 191 L 798 196 L 795 198 L 791 198 L 788 195 L 788 190 Z M 747 184 L 746 185 L 746 188 L 748 188 L 750 186 L 754 186 L 756 189 L 755 190 L 750 190 L 749 191 L 747 191 L 745 193 L 745 198 L 746 200 L 748 201 L 752 201 L 754 199 L 756 200 L 758 200 L 759 199 L 759 188 L 758 186 L 756 184 L 754 184 L 753 183 L 751 183 L 750 184 Z M 754 192 L 756 194 L 755 196 L 752 199 L 749 198 L 748 197 L 748 194 L 751 192 Z M 690 184 L 690 200 L 691 201 L 693 200 L 693 190 L 696 186 L 699 186 L 702 189 L 702 200 L 703 201 L 705 200 L 705 188 L 704 186 L 700 183 L 697 183 L 696 184 L 693 184 L 692 183 Z M 677 183 L 676 184 L 674 184 L 671 187 L 670 189 L 670 195 L 671 197 L 674 200 L 676 201 L 681 201 L 683 200 L 686 197 L 686 195 L 687 194 L 687 190 L 686 189 L 686 187 L 683 184 L 681 183 Z M 677 186 L 681 186 L 684 190 L 684 194 L 681 198 L 676 198 L 673 194 L 673 191 L 674 190 L 674 188 Z M 636 184 L 635 185 L 635 188 L 639 186 L 643 186 L 645 189 L 643 191 L 640 191 L 639 190 L 638 191 L 636 191 L 633 195 L 634 197 L 634 199 L 637 201 L 641 201 L 644 199 L 646 201 L 648 199 L 648 197 L 647 196 L 647 194 L 648 193 L 647 192 L 647 186 L 643 183 L 639 183 L 638 184 Z M 642 192 L 644 194 L 644 196 L 640 199 L 636 196 L 638 193 L 640 192 L 641 193 Z M 622 183 L 620 184 L 617 187 L 616 189 L 616 195 L 617 197 L 620 200 L 622 201 L 626 201 L 630 199 L 631 197 L 630 196 L 628 196 L 626 198 L 622 198 L 619 195 L 619 190 L 622 186 L 626 186 L 628 188 L 630 188 L 631 187 L 629 184 L 627 184 L 626 183 Z M 528 184 L 526 186 L 527 188 L 528 188 L 530 186 L 534 186 L 536 188 L 536 189 L 535 190 L 530 190 L 526 192 L 525 194 L 525 198 L 529 201 L 533 201 L 535 199 L 538 201 L 539 200 L 539 188 L 538 186 L 534 183 L 530 183 Z M 534 192 L 536 194 L 536 195 L 534 198 L 531 199 L 528 196 L 528 195 L 531 192 Z M 514 183 L 509 186 L 508 188 L 508 190 L 507 191 L 507 194 L 508 195 L 508 197 L 510 199 L 514 201 L 518 201 L 522 198 L 522 196 L 520 196 L 518 198 L 513 198 L 511 196 L 511 194 L 510 193 L 510 190 L 514 186 L 518 186 L 520 188 L 522 188 L 522 186 L 520 184 L 518 184 L 517 183 Z M 469 183 L 468 184 L 466 184 L 463 187 L 463 189 L 462 190 L 462 195 L 463 197 L 466 200 L 468 201 L 473 201 L 477 198 L 476 196 L 475 196 L 473 198 L 468 198 L 465 194 L 466 193 L 477 193 L 478 192 L 478 189 L 476 185 L 474 184 L 472 184 L 471 183 Z M 466 188 L 468 186 L 472 186 L 474 188 L 474 190 L 473 191 L 467 191 L 466 190 Z M 765 179 L 764 180 L 764 182 L 761 185 L 761 186 L 763 186 L 764 187 L 764 198 L 767 201 L 770 201 L 771 200 L 771 198 L 768 198 L 767 197 L 767 187 L 768 186 L 771 186 L 771 184 L 769 184 L 767 182 L 767 180 Z M 654 179 L 653 180 L 653 182 L 651 184 L 650 184 L 650 186 L 652 186 L 653 187 L 653 198 L 656 201 L 659 201 L 661 199 L 660 198 L 657 198 L 656 197 L 656 187 L 657 186 L 660 186 L 660 184 L 657 184 L 656 183 L 656 180 Z M 732 178 L 730 177 L 718 177 L 718 200 L 719 201 L 721 200 L 721 193 L 722 192 L 727 192 L 728 191 L 731 191 L 734 188 L 734 181 Z M 724 179 L 729 180 L 731 182 L 731 186 L 728 189 L 722 189 L 721 188 L 721 181 Z M 664 177 L 663 179 L 664 180 L 666 180 L 667 178 L 666 177 Z M 560 177 L 560 200 L 561 201 L 562 200 L 569 200 L 570 201 L 571 200 L 572 201 L 575 200 L 575 198 L 564 198 L 563 197 L 563 193 L 562 192 L 564 190 L 573 190 L 573 187 L 564 187 L 563 186 L 563 181 L 564 180 L 572 180 L 574 179 L 574 177 Z M 435 177 L 435 200 L 436 201 L 438 200 L 438 186 L 439 185 L 441 186 L 446 196 L 447 196 L 449 194 L 452 187 L 454 185 L 455 186 L 455 200 L 457 201 L 458 200 L 458 177 L 454 177 L 449 188 L 447 190 L 445 189 L 439 177 Z M 783 176 L 778 177 L 776 180 L 776 182 L 774 184 L 773 184 L 773 185 L 776 187 L 776 200 L 777 201 L 779 200 L 779 187 L 780 186 L 783 186 L 783 184 L 781 184 L 779 182 L 779 181 L 781 179 L 783 179 L 784 178 Z M 739 176 L 738 177 L 738 200 L 740 201 L 741 200 L 741 177 Z M 593 176 L 591 177 L 591 184 L 590 185 L 586 183 L 583 183 L 581 184 L 578 187 L 578 189 L 577 190 L 577 194 L 578 195 L 578 197 L 582 201 L 587 201 L 590 199 L 592 201 L 594 199 L 594 190 L 593 189 L 594 187 L 593 186 Z M 584 186 L 588 186 L 591 190 L 591 194 L 588 198 L 584 198 L 581 195 L 580 193 L 580 191 L 581 189 Z M 544 176 L 543 177 L 543 200 L 545 201 L 546 200 L 546 177 Z M 502 176 L 501 177 L 501 180 L 504 180 L 504 177 Z M 495 176 L 494 176 L 493 178 L 494 180 L 492 184 L 490 183 L 486 183 L 484 184 L 481 187 L 481 189 L 480 190 L 480 195 L 481 197 L 484 200 L 486 201 L 489 201 L 492 199 L 494 200 L 496 200 L 496 183 L 497 182 L 496 181 L 496 177 Z M 487 186 L 490 186 L 493 189 L 494 191 L 493 196 L 490 198 L 486 198 L 483 194 L 483 190 L 484 188 Z M 892 63 L 898 70 L 899 73 L 902 76 L 902 77 L 906 81 L 906 82 L 909 85 L 909 86 L 918 97 L 918 98 L 920 100 L 920 102 L 919 104 L 912 112 L 912 113 L 909 116 L 909 117 L 906 120 L 906 121 L 903 124 L 903 125 L 900 128 L 898 132 L 891 140 L 891 141 L 913 141 L 916 138 L 916 137 L 919 134 L 921 130 L 925 126 L 925 125 L 928 122 L 928 121 L 932 116 L 933 116 L 935 118 L 935 119 L 938 122 L 940 126 L 946 133 L 946 134 L 948 136 L 948 137 L 951 141 L 973 141 L 973 139 L 971 137 L 971 136 L 969 135 L 968 132 L 961 124 L 959 120 L 956 117 L 956 116 L 953 113 L 953 112 L 950 109 L 950 108 L 945 102 L 945 100 L 947 98 L 947 97 L 951 93 L 951 92 L 954 89 L 954 88 L 957 85 L 957 84 L 960 81 L 960 80 L 963 77 L 963 76 L 972 65 L 973 63 L 972 62 L 971 63 L 966 63 L 965 62 L 951 62 L 949 64 L 947 68 L 944 71 L 944 72 L 941 75 L 939 79 L 933 86 L 932 86 L 930 84 L 929 81 L 923 74 L 923 73 L 918 67 L 916 63 L 914 62 L 903 62 L 902 63 L 895 63 L 894 62 Z M 838 61 L 835 63 L 833 63 L 832 64 L 830 64 L 826 66 L 823 69 L 822 69 L 814 78 L 811 84 L 811 86 L 809 90 L 809 93 L 808 94 L 808 108 L 809 109 L 809 114 L 812 120 L 812 122 L 815 126 L 815 127 L 824 136 L 834 141 L 836 141 L 837 142 L 841 142 L 842 143 L 857 143 L 858 142 L 861 142 L 862 141 L 867 140 L 871 138 L 876 134 L 877 134 L 881 130 L 881 129 L 884 126 L 884 125 L 880 122 L 875 120 L 873 118 L 869 116 L 868 116 L 867 118 L 863 122 L 862 122 L 860 124 L 858 124 L 854 126 L 845 126 L 844 125 L 841 125 L 837 123 L 832 119 L 832 118 L 829 114 L 828 109 L 829 108 L 887 108 L 887 93 L 886 92 L 886 88 L 884 85 L 884 83 L 881 77 L 878 74 L 878 73 L 873 68 L 872 68 L 867 64 L 865 64 L 859 61 L 853 61 L 852 60 L 844 60 L 843 61 Z M 828 91 L 831 85 L 838 79 L 840 78 L 842 78 L 843 77 L 853 77 L 854 78 L 856 78 L 860 80 L 866 86 L 866 88 L 867 89 L 867 91 L 868 93 L 867 94 L 829 94 L 828 93 Z M 785 66 L 784 66 L 780 63 L 778 63 L 774 61 L 770 61 L 769 60 L 762 60 L 761 61 L 757 61 L 756 62 L 754 62 L 750 64 L 748 66 L 747 66 L 742 71 L 741 70 L 741 63 L 739 62 L 738 63 L 722 63 L 721 64 L 721 140 L 722 141 L 741 141 L 741 93 L 742 92 L 742 90 L 744 86 L 749 81 L 755 78 L 764 78 L 765 79 L 767 79 L 769 80 L 773 84 L 776 90 L 776 97 L 777 98 L 776 100 L 776 114 L 777 115 L 777 127 L 776 128 L 776 137 L 777 138 L 776 140 L 777 141 L 795 141 L 796 140 L 796 90 L 795 89 L 795 83 L 794 82 L 794 79 L 793 78 L 793 76 L 792 74 L 790 72 L 790 71 Z M 663 60 L 662 61 L 658 61 L 657 62 L 654 62 L 653 63 L 651 63 L 650 64 L 648 64 L 646 65 L 644 67 L 643 67 L 638 72 L 637 72 L 632 78 L 631 81 L 628 85 L 628 87 L 627 88 L 627 91 L 626 92 L 626 113 L 627 114 L 627 116 L 628 117 L 628 119 L 630 123 L 635 129 L 635 130 L 639 134 L 640 134 L 645 138 L 651 141 L 654 141 L 655 142 L 659 142 L 660 143 L 675 143 L 676 142 L 679 142 L 680 141 L 682 141 L 683 140 L 685 140 L 689 138 L 691 136 L 692 136 L 702 126 L 707 116 L 707 113 L 708 112 L 708 107 L 709 106 L 709 99 L 708 98 L 708 93 L 707 92 L 707 89 L 706 88 L 705 83 L 703 81 L 700 75 L 695 70 L 694 70 L 691 67 L 683 63 L 681 63 L 680 62 L 677 62 L 676 61 L 672 61 L 671 60 Z M 662 78 L 671 78 L 672 79 L 675 79 L 677 80 L 684 86 L 689 96 L 689 106 L 688 107 L 688 111 L 686 115 L 679 122 L 673 125 L 668 125 L 666 126 L 665 125 L 661 125 L 660 124 L 658 124 L 656 123 L 653 120 L 652 120 L 651 118 L 649 117 L 646 111 L 646 107 L 645 106 L 645 97 L 646 96 L 646 93 L 648 89 L 650 87 L 650 86 L 654 82 Z M 478 60 L 477 61 L 473 61 L 469 63 L 466 63 L 462 65 L 456 70 L 455 70 L 449 77 L 445 85 L 445 87 L 443 91 L 443 95 L 442 96 L 442 108 L 443 109 L 443 113 L 444 114 L 444 116 L 446 119 L 446 121 L 448 125 L 457 135 L 458 135 L 463 139 L 465 139 L 471 142 L 475 142 L 476 143 L 492 143 L 493 142 L 496 142 L 497 141 L 499 141 L 509 136 L 516 129 L 516 128 L 518 126 L 518 124 L 515 123 L 513 121 L 510 120 L 508 118 L 503 116 L 502 118 L 495 124 L 493 124 L 489 126 L 479 126 L 478 125 L 473 124 L 471 122 L 470 122 L 465 117 L 463 113 L 463 111 L 462 109 L 463 108 L 521 108 L 522 107 L 522 97 L 521 96 L 521 90 L 520 89 L 520 86 L 516 78 L 514 76 L 514 75 L 506 67 L 496 62 L 493 62 L 492 61 L 487 61 L 486 60 Z M 462 93 L 463 92 L 463 90 L 465 86 L 472 79 L 474 78 L 477 78 L 478 77 L 487 77 L 488 78 L 491 78 L 495 81 L 496 81 L 499 84 L 499 85 L 502 89 L 502 93 L 501 94 L 463 94 Z M 313 37 L 313 141 L 332 141 L 333 140 L 333 70 L 334 69 L 338 74 L 343 84 L 349 92 L 350 95 L 354 100 L 355 103 L 361 111 L 362 114 L 364 116 L 366 120 L 376 120 L 379 117 L 380 114 L 384 109 L 385 106 L 389 101 L 390 98 L 398 87 L 399 84 L 401 82 L 405 74 L 409 70 L 410 71 L 410 141 L 429 141 L 430 140 L 430 37 L 429 36 L 408 36 L 403 42 L 402 45 L 394 56 L 393 59 L 389 64 L 388 67 L 384 72 L 383 75 L 381 77 L 381 78 L 379 80 L 379 81 L 377 83 L 377 84 L 375 86 L 375 87 L 372 91 L 371 91 L 369 89 L 368 86 L 366 84 L 363 78 L 355 67 L 351 59 L 349 57 L 349 56 L 341 45 L 340 42 L 338 40 L 336 36 L 314 36 Z M 612 33 L 594 33 L 593 34 L 593 70 L 592 71 L 586 65 L 580 62 L 578 62 L 577 61 L 573 61 L 572 60 L 564 60 L 563 61 L 559 61 L 558 62 L 556 62 L 553 64 L 551 64 L 549 65 L 547 67 L 546 67 L 539 74 L 539 75 L 536 78 L 535 80 L 535 82 L 533 85 L 532 90 L 531 91 L 531 95 L 530 96 L 530 108 L 531 109 L 531 113 L 532 114 L 533 119 L 535 122 L 535 124 L 537 126 L 539 130 L 548 138 L 554 141 L 556 141 L 557 142 L 561 142 L 562 143 L 575 143 L 576 142 L 579 142 L 585 139 L 587 137 L 588 137 L 593 132 L 594 133 L 594 141 L 612 141 L 613 140 L 613 34 Z M 567 78 L 576 78 L 577 79 L 579 79 L 583 81 L 590 88 L 592 92 L 592 94 L 593 95 L 593 108 L 592 109 L 592 111 L 589 117 L 585 121 L 577 125 L 566 125 L 565 124 L 563 124 L 561 123 L 559 121 L 558 121 L 553 115 L 551 111 L 551 109 L 550 108 L 550 97 L 551 96 L 551 94 L 552 93 L 552 91 L 553 89 L 555 87 L 555 86 L 560 81 L 564 79 L 566 79 Z"/></svg>
+    </a>
+    <div class="links">
+      <a href="https://www.medonex.me">medonex.me</a>
+      <a href="#topbar">Back to top</a>
+    </div>
+    <p>© 2026 G18 Team · Medonex</p>
+  </div>
+</footer>
+
+<script>
+  // theme
+  (function () {
+    var root = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem('g18-theme'); } catch (e) {}
+    var initial = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    root.setAttribute('data-theme', initial);
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('g18-theme', next); } catch (e) {}
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', next === 'dark' ? '#0A0A0A' : '#FAFAFA');
+    });
+  })();
+
+  // header state on scroll (rAF throttled)
+  (function () {
+    var bar = document.getElementById('topbar'), ticking = false;
+    function update() { bar.classList.toggle('scrolled', window.scrollY > 8); ticking = false; }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+
+  // content: loads from the G18 API, falls back to the built-in list if the API is unreachable
+  (function () {
+    var FALLBACK = ["Ahmed El-Sabahy", "Ahmed M. Hassan", "Ahmed El-Ashry", "Esraa Youssef", "Esraa Gomaa", "Alaa Saafan", "Ethar Abdelkhalek", "Eman Kamel", "Judy Eissa", "Diana Ahmed", "Raneem El-Kammash", "Sandy El-Desouky", "Salma Mostafa", "Salma Atef", "Samira Ramadan", "Shahd El-Sorougy", "Abdelrahman Hassan", "Abdelrahman Nasr", "Fares Shalaby", "Fidaa El-Dahrawy", "Mazen Khalifa", "Mohamed Younes", "Mohamed Nassar", "Mariam Al-Ahsaei", "Nour El-Yaz", "Nourhan Abdeljalil", "Noreen El-Refaei"];
+    var WORDS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+    var TENS = ['','','Twenty','Thirty','Forty','Fifty'];
+    function words(n) { if (n < 20) return WORDS[n][0].toUpperCase() + WORDS[n].slice(1); var t = TENS[Math.floor(n / 10)] || String(n); var o = n % 10; return o ? t + '-' + WORDS[o] : t; }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    var arrow = '<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>';
+    function render(d) {
+      var grid = document.getElementById('teamGrid');
+      grid.innerHTML = d.members.map(function (m) {
+        var parts = m.name.split(' ');
+        var initials = (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+        var av = m.photo ? '<img src="' + esc(m.photo) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : esc(initials);
+        return '<li class="member"><span class="avatar" aria-hidden="true">' + av + '</span><span class="name">' + esc(m.name) + '</span></li>';
+      }).join('');
+      document.getElementById('statMembers').textContent = d.members.length;
+      document.getElementById('statRefs').textContent = d.refs.length;
+      document.getElementById('ledeN').textContent = words(d.members.length);
+      document.getElementById('refList').innerHTML = d.refs.map(function (r, i) {
+        var meta = [r.authors, r.source, r.year].filter(Boolean).join(' \u00b7 ');
+        var inner = '<span class="num">' + String(i + 1).padStart(2, '0') + '</span><div><h3>' + esc(r.title) + '</h3><p class="meta">' + esc(meta) + '</p></div>' + arrow;
+        return r.url && /^https?:\/\//.test(r.url) ? '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener" style="display:contents;color:inherit">' + inner + '</a></li>' : '<li>' + inner + '</li>';
+      }).join('');
+    }
+    render({ members: FALLBACK.map(function (n) { return { name: n }; }), refs: Array.from({ length: 12 }, function () { return { title: 'Reference title goes here', authors: 'Author names', source: 'Journal or source', year: '2026' }; }) });
+    function load() { return fetch('/api/public').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(render).catch(function () {}); }
+    window.G18 = { reload: load };
+    load();
+  })();
+  </script>
+<script src="/admin.js" defer></script>
+</body>
+</html>

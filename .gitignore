@@ -1,0 +1,6 @@
+dist/
+devdist/
+.wrangler/
+node_modules/
+*.key
+.dev.vars
