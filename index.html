@@ -505,7 +505,7 @@
         return r.url && /^https?:\/\//.test(r.url) ? '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener" style="display:contents;color:inherit">' + inner + '</a></li>' : '<li>' + inner + '</li>';
       }).join('');
     }
-    render({ members: FALLBACK.map(function (n) { return { name: n }; }), refs: Array.from({ length: 12 }, function () { return { title: 'Reference title goes here', authors: 'Author names', source: 'Journal or source', year: '2026' }; }) });
+    render({ members: FALLBACK.map(function (n) { return { name: n }; }), refs: [] });
     function load() { return fetch('./public.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(render).catch(function () {}); }
     window.G18 = { reload: load };
     load();

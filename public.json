@@ -165,100 +165,188 @@
  ],
  "refs": [
   {
-   "id": 1,
-   "title": "Reference title goes here",
-   "authors": "Author names",
-   "source": "Journal or source",
-   "year": "2026",
+   "id": 13,
+   "title": "Third European Evidence-based Consensus on Diagnosis and Management of Ulcerative Colitis",
+   "authors": "Magro F, et al.",
+   "source": "Journal of Crohn's and Colitis 11(6):649-670",
+   "year": "2017",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28158501/"
+  },
+  {
+   "id": 14,
+   "title": "British Society of Gastroenterology consensus guidelines on the management of inflammatory bowel disease in adults",
+   "authors": "Lamb CA, et al.",
+   "source": "Gut",
+   "year": "2019",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31562236/"
+  },
+  {
+   "id": 15,
+   "title": "Ulcerative Colitis: Definition & Facts",
+   "authors": "",
+   "source": "NIDDK",
+   "year": "",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/ulcerative-colitis/definition-facts"
+  },
+  {
+   "id": 16,
+   "title": "Types of Ulcerative Colitis",
+   "authors": "",
+   "source": "Crohn's & Colitis Foundation",
+   "year": "",
+   "url": "https://www.crohnscolitisfoundation.org/patientsandcaregivers/what-is-ulcerative-colitis/types-of-ulcerative-colitis"
+  },
+  {
+   "id": 17,
+   "title": "Ulcerative Colitis",
+   "authors": "",
+   "source": "MedlinePlus",
+   "year": "",
+   "url": "https://medlineplus.gov/ulcerativecolitis.html"
+  },
+  {
+   "id": 18,
+   "title": "Ulcerative Colitis",
+   "authors": "",
+   "source": "Merck Manual",
+   "year": "",
+   "url": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/inflammatory-bowel-disease-ibd/ulcerative-colitis"
+  },
+  {
+   "id": 19,
+   "title": "ACG",
+   "authors": "",
+   "source": "American College of Gastroenterology",
+   "year": "",
+   "url": "https://gi.org/journals-publications/ebgi/alkazzi_aug2025/"
+  },
+  {
+   "id": 20,
+   "title": "Ulcerative Colitis",
+   "authors": "",
+   "source": "Cleveland Clinic",
+   "year": "",
+   "url": "https://my.clevelandclinic.org/health/diseases/10351-ulcerative-colitis"
+  },
+  {
+   "id": 21,
+   "title": "Ulcerative colitis",
+   "authors": "",
+   "source": "NHS",
+   "year": "",
+   "url": "https://www.nhs.uk/conditions/ulcerative-colitis/"
+  },
+  {
+   "id": 22,
+   "title": "Ulcerative colitis: symptoms and causes",
+   "authors": "",
+   "source": "NIDDK",
+   "year": "",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/ulcerative-colitis/symptoms-causes"
+  },
+  {
+   "id": 23,
+   "title": "Ulcerative colitis",
+   "authors": "Le Berre et al.",
+   "source": "The Lancet",
+   "year": "",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37573077/"
+  },
+  {
+   "id": 24,
+   "title": "Ulcerative colitis pathophysiology",
+   "authors": "",
+   "source": "Biology Insights",
+   "year": "",
+   "url": "https://biologyinsights.com/what-happens-in-ulcerative-colitis-pathophysiology/"
+  },
+  {
+   "id": 25,
+   "title": "Histopathology consensus",
+   "authors": "",
+   "source": "Asia Pacific Association of Gastroenterology",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12365448/"
+  },
+  {
+   "id": 26,
+   "title": "Ulcerative colitis microscopy",
+   "authors": "",
+   "source": "Histopathology.guru",
+   "year": "",
+   "url": "https://www.histopathology.guru/ulcerative-colitis/"
+  },
+  {
+   "id": 27,
+   "title": "Ulcerative colitis symptoms and causes",
+   "authors": "",
+   "source": "Mayo Clinic",
+   "year": "",
+   "url": "https://www.mayoclinic.org/diseases-conditions/ulcerative-colitis/symptoms-causes/syc-20353326"
+  },
+  {
+   "id": 28,
+   "title": "Signs and symptoms of ulcerative colitis",
+   "authors": "",
+   "source": "Crohn's & Colitis Foundation",
+   "year": "",
+   "url": "https://www.crohnscolitisfoundation.org/patientsandcaregivers/what-is-ulcerative-colitis/symptoms"
+  },
+  {
+   "id": 29,
+   "title": "Extraintestinal manifestations of inflammatory bowel disease",
+   "authors": "Rogler et al.",
+   "source": "(journal not given in file)",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8564770/"
+  },
+  {
+   "id": 30,
+   "title": "Guidelines on Extraintestinal Manifestations in IBD",
+   "authors": "",
+   "source": "ECCO",
+   "year": "",
+   "url": "https://doi.org/10.1093/ecco-jcc/jjad108"
+  },
+  {
+   "id": 31,
+   "title": "Robbins & Cotran",
+   "authors": "",
+   "source": "Textbook",
+   "year": "",
    "url": ""
   },
   {
-   "id": 2,
-   "title": "Reference title goes here",
-   "authors": "Author names",
-   "source": "Journal or source",
-   "year": "2026",
+   "id": 32,
+   "title": "Harrison's",
+   "authors": "",
+   "source": "Textbook",
+   "year": "",
    "url": ""
   },
   {
-   "id": 3,
-   "title": "Reference title goes here",
-   "authors": "Author names",
-   "source": "Journal or source",
-   "year": "2026",
-   "url": ""
+   "id": 33,
+   "title": "Clinical Guideline Update on Ulcerative Colitis in Adults",
+   "authors": "",
+   "source": "ACG",
+   "year": "",
+   "url": "https://doi.org/10.14309/ajg.0000000000003463"
   },
   {
-   "id": 4,
-   "title": "Reference title goes here",
-   "authors": "Author names",
-   "source": "Journal or source",
-   "year": "2026",
-   "url": ""
+   "id": 34,
+   "title": "Treatment for Ulcerative Colitis",
+   "authors": "",
+   "source": "NIDDK",
+   "year": "",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/ulcerative-colitis/treatment"
   },
   {
-   "id": 5,
-   "title": "Reference title goes here",
-   "authors": "Author names",
-   "source": "Journal or source",
-   "year": "2026",
-   "url": ""
-  },
-  {
-   "id": 6,
-   "title": "Reference title goes here",
-   "authors": "Author names",
-   "source": "Journal or source",
-   "year": "2026",
-   "url": ""
-  },
-  {
-   "id": 7,
-   "title": "Reference title goes here",
-   "authors": "Author names",
-   "source": "Journal or source",
-   "year": "2026",
-   "url": ""
-  },
-  {
-   "id": 8,
-   "title": "Reference title goes here",
-   "authors": "Author names",
-   "source": "Journal or source",
-   "year": "2026",
-   "url": ""
-  },
-  {
-   "id": 9,
-   "title": "Reference title goes here",
-   "authors": "Author names",
-   "source": "Journal or source",
-   "year": "2026",
-   "url": ""
-  },
-  {
-   "id": 10,
-   "title": "Reference title goes here",
-   "authors": "Author names",
-   "source": "Journal or source",
-   "year": "2026",
-   "url": ""
-  },
-  {
-   "id": 11,
-   "title": "Reference title goes here",
-   "authors": "Author names",
-   "source": "Journal or source",
-   "year": "2026",
-   "url": ""
-  },
-  {
-   "id": 12,
-   "title": "Reference title goes here",
-   "authors": "Author names",
-   "source": "Journal or source",
-   "year": "2026",
-   "url": ""
+   "id": 35,
+   "title": "Management of acute severe ulcerative colitis",
+   "authors": "",
+   "source": "Frontline Gastroenterology",
+   "year": "",
+   "url": "https://doi.org/10.1136/flgastro-2026-103736"
   }
  ]
 }
