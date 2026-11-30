@@ -184,11 +184,20 @@
 
   function openAdmin() {
     adminEl = openSheet('<div class="g-head"><h2>Manage</h2><button class="g-x" aria-label="Close">' + ICON_X + '</button></div>' +
-      '<div class="g-tabs"><button id="gTabM">Members</button><button id="gTabR">References</button></div><div style="padding:8px 20px 0"><button class="g-b" id="gOpenT" style="font-size:12px;padding:6px 12px">Public editing: ...</button></div><div class="g-body"></div>' +
+      '<div class="g-tabs"><button id="gTabM">Members</button><button id="gTabR">References</button></div><div style="padding:8px 20px 0"><button class="g-b" id="gOpenT" style="font-size:12px;padding:6px 12px">Public editing: ...</button> <button class="g-b" id="gHist" style="font-size:12px;padding:6px 12px">Recent changes</button></div><div class="g-body"></div>' +
       '<div class="g-foot"><span class="g-meta" id="gHint"></span><button class="g-b g-p" id="gAddBtn">+ Add member</button></div>');
     var ot = $('#gOpenT', adminEl), openNow = true;
     function drawOT() { ot.textContent = 'Public editing: ' + (openNow ? 'ON (tap to close)' : 'OFF (tap to open)'); }
     fetch('/api/open/state').then(function (r) { return r.json(); }).then(function (st) { openNow = st.open; drawOT(); });
+    $('#gHist', adminEl).addEventListener('click', async function () {
+      try {
+        var a = await api('/api/admin/audit'), rows = [];
+        (a.audit || []).forEach(function (x) { rows.push({ ts: x.ts, t: 'Member #' + x.member_id + ': ' + (x.old_name === x.new_name ? (x.photo ? 'photo ' + x.photo : 'changed') : x.old_name + ' → ' + x.new_name) }); });
+        (a.refs_audit || []).forEach(function (x) { var n = {}; try { n = JSON.parse(x.new_json || '{}'); } catch (e) {} var o = {}; try { o = JSON.parse(x.old_json || '{}'); } catch (e) {} rows.push({ ts: x.ts, t: 'Reference #' + x.ref_id + ' ' + x.action + ': ' + (x.action === 'edit' && o.title !== n.title ? o.title + ' → ' : '') + (n.title || '') + (n.url ? ' (' + n.url + ')' : '') }); });
+        rows.sort(function (p, q) { return q.ts - p.ts; });
+        var h = openSheet('<div class="g-head"><h2>Recent changes</h2><button class="g-x" aria-label="Close">' + ICON_X + '</button></div><div class="g-body">' + (rows.length ? rows.slice(0, 60).map(function (r) { return '<div class="g-row"><div class="g-grow"><div class="g-nm" style="white-space:normal">' + esc(r.t) + '</div><div class="g-meta">' + esc(new Date(r.ts).toLocaleString()) + '</div></div></div>'; }).join('') : '<p class="g-meta">Nothing yet.</p>') + '</div>', '');
+      } catch (e) { toast(e.message); }
+    });
     ot.addEventListener('click', async function () { try { var r = await api('/api/admin/open', { method: 'POST', body: { open: !openNow } }); openNow = r.open; drawOT(); toast(openNow ? 'Public editing is on' : 'Public editing is closed'); } catch (e) { toast(e.message); } });
     $('#gTabM', adminEl).addEventListener('click', function () { tab = 'members'; renderAdmin(); });
     $('#gTabR', adminEl).addEventListener('click', function () { tab = 'refs'; renderAdmin(); });
@@ -287,21 +296,55 @@
 
   // ---------- open edit (temporary, anyone)
   var openList = [];
+  var openRefs = [], openTab = 'members';
   function openOpen() {
-    var el = openSheet('<div class="g-head"><h2>Manage</h2><button class="g-x" aria-label="Close">' + ICON_X + '</button></div><div class="g-body">' +
-      '<p class="g-meta" style="margin:4px 0 12px">Find your name and tap the pencil to fix how it is written or add a photo. Temporary: this is open to everyone for now.</p><div id="gOpenList"></div></div>', '');
+    var el = openSheet('<div class="g-head"><h2>Manage</h2><button class="g-x" aria-label="Close">' + ICON_X + '</button></div>' +
+      '<div class="g-tabs"><button id="gOTabM">Members</button><button id="gOTabR">References</button></div><div class="g-body">' +
+      '<p class="g-meta" id="gOpenNote" style="margin:4px 0 12px"></p><div id="gOpenList"></div></div><div class="g-foot" id="gOpenFoot"><span></span><span></span></div>', '');
     function draw() {
-      $('#gOpenList', el).innerHTML = openList.map(function (m) {
-        var locked = m.registered && !(me && me.id === m.id);
-        return '<div class="g-row">' + avatar(m.name, m.photo) + '<div class="g-grow"><div class="g-nm">' + esc(m.name) + '</div></div>' +
-          (locked ? '<span class="g-badge">Registered</span>' : '<button class="g-pen" data-oe="' + m.id + '" aria-label="Edit">' + ICON_PEN + '</button>') + '</div>';
-      }).join('');
-      el.querySelectorAll('[data-oe]').forEach(function (b) { b.addEventListener('click', function () { openOpenEdit(+b.dataset.oe, draw); }); });
+      var isM = openTab === 'members';
+      $('#gOTabM', el).classList.toggle('on', isM); $('#gOTabR', el).classList.toggle('on', !isM);
+      $('#gOTabM', el).textContent = 'Members · ' + openList.length; $('#gOTabR', el).textContent = 'References · ' + openRefs.length;
+      if (isM) {
+        $('#gOpenNote', el).textContent = 'Find your name and tap the pencil to fix how it is written, add a photo or link your account. Open to everyone for now. Every change is logged.';
+        $('#gOpenFoot', el).innerHTML = '<span></span><span></span>';
+        $('#gOpenList', el).innerHTML = openList.map(function (m) {
+          var locked = m.registered && !(me && me.id === m.id);
+          return '<div class="g-row">' + avatar(m.name, m.photo) + '<div class="g-grow"><div class="g-nm">' + esc(m.name) + '</div></div>' +
+            (locked ? '<span class="g-badge">Registered</span>' : '<button class="g-pen" data-oe="' + m.id + '" aria-label="Edit">' + ICON_PEN + '</button>') + '</div>';
+        }).join('');
+        el.querySelectorAll('[data-oe]').forEach(function (b) { b.addEventListener('click', function () { openOpenEdit(+b.dataset.oe, draw); }); });
+      } else {
+        $('#gOpenNote', el).textContent = 'Anyone can add or fix a reference for now. Links must start with http:// or https://. Every change is logged. Only the page admin can delete.';
+        $('#gOpenFoot', el).innerHTML = '<span></span><button class="g-b g-p" id="gOAddRef">+ Add reference</button>';
+        $('#gOAddRef', el).addEventListener('click', function () { openOpenRefEdit(0, draw); });
+        $('#gOpenList', el).innerHTML = openRefs.map(function (r, i) {
+          return '<div class="g-row"><span class="g-av">' + String(i + 1).padStart(2, '0') + '</span><div class="g-grow"><div class="g-nm">' + esc(r.title) + '</div><div class="g-meta">' + esc([r.authors, r.source, r.year].filter(Boolean).join(' · ')) + '</div></div><button class="g-pen" data-ore="' + r.id + '" aria-label="Edit reference">' + ICON_PEN + '</button></div>';
+        }).join('');
+        el.querySelectorAll('[data-ore]').forEach(function (b) { b.addEventListener('click', function () { openOpenRefEdit(+b.dataset.ore, draw); }); });
+      }
     }
+    $('#gOTabM', el).addEventListener('click', function () { openTab = 'members'; draw(); });
+    $('#gOTabR', el).addEventListener('click', function () { openTab = 'refs'; draw(); });
     fetch('/api/open/state').then(function (r) { return r.json(); }).then(function (st) {
       if (!st.open) { $('#gOpenList', el).innerHTML = '<p class="g-meta">Editing is closed right now. Ask the page admin.</p>'; return; }
-      return fetch('/api/public').then(function (r) { return r.json(); }).then(function (d) { openList = d.members; draw(); });
+      return fetch('/api/public').then(function (r) { return r.json(); }).then(function (d) { openList = d.members; openRefs = d.refs; draw(); });
     }).catch(function (e) { toast('Could not load the list'); });
+  }
+  function openOpenRefEdit(id, redraw) {
+    var r = id ? openRefs.filter(function (x) { return x.id === id; })[0] : { title: '', authors: '', source: '', year: '', url: '' }; if (!r) return;
+    var F = function (k, l, ph) { return '<label class="g-lbl">' + l + '</label><input class="g-in" data-k="' + k + '" value="' + esc(r[k] || '') + '" placeholder="' + (ph || '') + '">'; };
+    var el = openSheet('<div class="g-head"><h2>' + (id ? 'Edit reference' : 'Add reference') + '</h2><button class="g-x" aria-label="Close">' + ICON_X + '</button></div><div class="g-body">' +
+      F('title', 'Title') + F('authors', 'Authors') + F('source', 'Journal or source') + F('year', 'Year', '2026') + F('url', 'Link (optional)', 'https://') +
+      '<p class="g-meta" id="gErr" style="margin-top:10px;color:#e5484d"></p></div><div class="g-foot"><span class="g-meta">Changes are logged.</span><button class="g-b g-p" id="gSave">Save</button></div>', 'g-small');
+    $('#gSave', el).addEventListener('click', async function () {
+      var b = {}; el.querySelectorAll('[data-k]').forEach(function (i) { b[i.dataset.k] = i.value; });
+      try {
+        await api(id ? '/api/open/refs/' + id : '/api/open/refs', { method: id ? 'PUT' : 'POST', body: b });
+        toast('Saved'); closeTop(); if (window.G18) window.G18.reload();
+        var d = await (await fetch('/api/public')).json(); openList = d.members; openRefs = d.refs; redraw();
+      } catch (e) { $('#gErr', el).textContent = e.message; }
+    });
   }
   function openOpenEdit(id, redraw) {
     var m = openList.filter(function (x) { return x.id === id; })[0]; if (!m) return;

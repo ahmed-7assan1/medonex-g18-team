@@ -51,6 +51,36 @@ async function ipHash(req) {
 }
 const badName = (n) => n.length < 2 || /[<>]|https?:|www\.|@/i.test(n);
 
+// ---------- open references (add + edit only; delete stays admin-only)
+const REF_MAX = 150;
+const refErr = (m) => ({ error: m });
+function refInput(b) {
+  const raw = (k) => String(b[k] == null ? '' : b[k]).trim();
+  const lim = { title: 300, authors: 300, source: 200, year: 8, url: 500 };
+  for (const k of Object.keys(lim)) if (raw(k).length > lim[k]) return refErr('"' + k + '" is too long (max ' + lim[k] + ' characters).');
+  const v = {}; for (const k of Object.keys(lim)) v[k] = clean(b[k], lim[k]);
+  if (v.title.length < 2) return refErr('Title is required (at least 2 characters).');
+  if (Object.values(v).some((x) => /[<>]/.test(x))) return refErr('No HTML or angle brackets, please.');
+  if (v.year && !/^[0-9]{4}$/.test(v.year)) return refErr('Year must be 4 digits, like 2026.');
+  if (v.url) {
+    let g; try { g = new URL(v.url); } catch (e) { return refErr('The link must start with http:// or https://'); }
+    if ((g.protocol !== 'https:' && g.protocol !== 'http:') || /\s/.test(v.url) || g.username || g.password || !g.hostname.includes('.')) return refErr('The link must be a normal http:// or https:// address.');
+  }
+  return v;
+}
+// Gate for open reference writes: switch, audit table present, per-IP + global rate limit.
+async function refsGate(env, req) {
+  if (!(await openOn(env))) return { res: J({ error: 'Editing is closed right now. Ask the page admin.' }, 403) };
+  try { await env.DB.prepare('SELECT 1 FROM refs_audit LIMIT 1').first(); } catch (e) { return { res: J({ error: 'References editing is not ready yet.' }, 503) }; }
+  const ip = await ipHash(req), key = 'r' + ip, now = Date.now();
+  await env.DB.prepare('DELETE FROM rl WHERE ts<?').bind(now - 600000).run();
+  const c = await env.DB.prepare('SELECT COUNT(*) AS n FROM rl WHERE ip=?').bind(key).first();
+  if (c.n >= 10) return { res: J({ error: 'Too many reference changes. Try again in a few minutes.' }, 429) };
+  const g = await env.DB.prepare("SELECT COUNT(*) AS n FROM rl WHERE ip LIKE 'r%' AND ts>?").bind(now - 600000).first();
+  if (g.n >= 60) return { res: J({ error: 'Busy right now. Try again in a few minutes.' }, 429) };
+  return { ip, key, now };
+}
+
 async function body(req) { try { return await req.json(); } catch { return {}; } }
 
 const okUrl = (u) => typeof u === 'string' && /^https:\/\/[^\s"'<>]{4,500}$/.test(u);
@@ -95,6 +125,36 @@ export default {
       if (p === '/api/public' && m === 'GET') return J(await publicData(env), 200, { 'cache-control': 'public, max-age=30' });
       await init(env);
       if (p === '/api/open/state' && m === 'GET') return J({ open: await openOn(env) });
+      if (p === '/api/open/refs' && m === 'POST') {
+        const gt = await refsGate(env, req); if (gt.res) return gt.res;
+        const v = refInput(await body(req)); if (v.error) return J(v, 400);
+        const cnt = await env.DB.prepare('SELECT COUNT(*) AS n FROM refs').first();
+        if (cnt.n >= REF_MAX) return J({ error: 'The list is full. Ask the page admin.' }, 409);
+        const me1 = await who(req, env);
+        const r = await env.DB.prepare('INSERT INTO refs(title,authors,source,year,url,pos) VALUES(?,?,?,?,?,?)').bind(v.title, v.authors, v.source, v.year, v.url, await nextPos(env, 'refs')).run();
+        const id = r.meta.last_row_id;
+        await env.DB.batch([
+          env.DB.prepare('INSERT INTO rl(ip,ts) VALUES(?,?)').bind(gt.key, gt.now),
+          env.DB.prepare('INSERT INTO refs_audit(ts,action,ref_id,old_json,new_json,actor,ip) VALUES(?,?,?,?,?,?,?)').bind(gt.now, 'add', id, null, JSON.stringify(v), me1 && me1.userId ? 'user:' + me1.userId : 'anon', gt.ip),
+        ]);
+        return J({ ok: true, id });
+      }
+      const mr = p.match(/^\/api\/open\/refs\/(\d+)$/);
+      if (mr && m === 'PUT') {
+        const gt = await refsGate(env, req); if (gt.res) return gt.res;
+        const id = +mr[1];
+        const old = await env.DB.prepare('SELECT title,authors,source,year,url FROM refs WHERE id=?').bind(id).first();
+        if (!old) return J({ error: 'not found' }, 404);
+        const v = refInput(await body(req)); if (v.error) return J(v, 400);
+        if (JSON.stringify(old) === JSON.stringify(v)) return J({ ok: true, unchanged: true });
+        const me1 = await who(req, env);
+        await env.DB.batch([
+          env.DB.prepare('UPDATE refs SET title=?,authors=?,source=?,year=?,url=? WHERE id=?').bind(v.title, v.authors, v.source, v.year, v.url, id),
+          env.DB.prepare('INSERT INTO rl(ip,ts) VALUES(?,?)').bind(gt.key, gt.now),
+          env.DB.prepare('INSERT INTO refs_audit(ts,action,ref_id,old_json,new_json,actor,ip) VALUES(?,?,?,?,?,?,?)').bind(gt.now, 'edit', id, JSON.stringify(old), JSON.stringify(v), me1 && me1.userId ? 'user:' + me1.userId : 'anon', gt.ip),
+        ]);
+        return J({ ok: true });
+      }
       if (p === '/api/open/users' && m === 'GET') {
         if (!(await openOn(env))) return J({ error: 'Editing is closed right now. Ask the page admin.' }, 403);
         const sip = 's' + (await ipHash(req)); const nw = Date.now();
@@ -205,7 +265,9 @@ export default {
       }
       if (p === '/api/admin/audit' && m === 'GET') {
         const a = await env.DB.prepare('SELECT ts,member_id,old_name,new_name,photo,actor FROM audit ORDER BY id DESC LIMIT 50').all();
-        return J({ audit: a.results });
+        let refs_audit = [];
+        try { refs_audit = (await env.DB.prepare('SELECT ts,action,ref_id,old_json,new_json,actor FROM refs_audit ORDER BY id DESC LIMIT 50').all()).results; } catch (e) {}
+        return J({ audit: a.results, refs_audit });
       }
       if (p === '/api/admin/list' && m === 'GET') {
         const a = await env.DB.prepare('SELECT id,name,user_id,handle,photo_by,avatar,avatar_at,(photo IS NOT NULL) AS has_photo,updated_at FROM members ORDER BY pos,id').all();
