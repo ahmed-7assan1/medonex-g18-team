@@ -23,3 +23,8 @@ Pages does not let you download a deployed worker. See `docs/PARITY.md` for what
 ## Deploy
 Not automated. Cloudflare dashboard direct upload of `dist/` (zip of `_worker.js`, `index.html`, `admin.js`),
 or `npx wrangler pages deploy dist --project-name g18-team` with a token. Keep the previous deployment for rollback.
+
+## GitHub Pages (read-only copy)
+`python3 build.py pages` writes `pages/` (index.html + public.json snapshot of the live public data, no Manage/Sign in).
+It is published from the `gh-pages` branch (branch-based Pages, no Actions). Why read-only: the live API sends no CORS headers,
+so a page on github.io cannot read it or write to it. Refresh the snapshot by rebuilding and pushing `gh-pages`.

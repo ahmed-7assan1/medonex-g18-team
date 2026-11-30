@@ -4,3 +4,4 @@ devdist/
 node_modules/
 *.key
 .dev.vars
+pages/
